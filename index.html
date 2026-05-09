@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinity Diagnostics Labs & ECG — Puducherry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #080e1a;
+            --navy-2: #0d1628;
+            --navy-3: #12213a;
+            --gold: #c9a84c;
+            --gold-light: #e8cc82;
+            --gold-dim: rgba(201, 168, 76, 0.15);
+            --white: #f4f1ea;
+            --muted: rgba(244, 241, 234, 0.55);
+            --faint: rgba(244, 241, 234, 0.12);
+            --border: rgba(201, 168, 76, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--navy);
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 5vw;
+            background: rgba(8, 14, 26, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--white);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 0.55rem 1.4rem;
+            text-decoration: none;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10rem 5vw 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 60% at 70% 50%, rgba(201, 168, 76, 0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 10% 80%, rgba(18, 33, 58, 0.9) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            font-weight: 300;
+            line-height: 1.05;
+            letter-spacing: -0.01em;
+            max-width: 720px;
+            margin-bottom: 1.6rem;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--muted);
+            max-width: 480px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 0.9rem 2.4rem;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.88;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 0.9rem 2.4rem;
+            border: 1px solid var(--border);
+            color: var(--white);
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* floating badge */
+        .hero-badge {
+            position: absolute;
+            right: 5vw;
+            bottom: 8vh;
+            width: 140px;
+            height: 140px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: spin-slow 18s linear infinite;
+        }
+
+        .hero-badge-inner {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .hero-badge-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-badge-inner {
+            animation: counter-spin 18s linear infinite;
+        }
+
+        @keyframes counter-spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+
+        /* ─── DIVIDER ─── */
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.3;
+        }
+
+        /* ─── STATS BAR ─── */
+        .stats-bar {
+            display: flex;
+            align-items: stretch;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat-item {
+            flex: 1;
+            padding: 2.5rem 2rem;
+            border-right: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            padding: 6rem 5vw;
+        }
+
+        .section-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-eyebrow::before {
+            content: '';
+            display: inline-block;
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.6rem);
+            font-weight: 300;
+            line-height: 1.12;
+            margin-bottom: 1.2rem;
+        }
+
+        h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        /* ─── SERVICES ─── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5px;
+            margin-top: 4rem;
+            border: 1px solid var(--border);
+        }
+
+        .service-card {
+            background: var(--navy-2);
+            padding: 2.5rem 2rem;
+            border: 1px solid transparent;
+            transition: background 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.4s ease;
+        }
+
+        .service-card:hover {
+            background: var(--navy-3);
+            border-color: var(--border);
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            font-weight: 400;
+            margin-bottom: 0.7rem;
+        }
+
+        .service-card p {
+            font-size: 0.87rem;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        /* ─── ABOUT ─── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-visual {
+            position: relative;
+            height: 480px;
+        }
+
+        .about-frame {
+            position: absolute;
+            inset: 0;
+            border: 1px solid var(--border);
+        }
+
+        .about-frame-inner {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            right: -1.5rem;
+            bottom: -1.5rem;
+            border: 1px solid var(--gold-dim);
+            background: var(--navy-2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .ecg-icon {
+            font-size: 4rem;
+            opacity: 0.7;
+        }
+
+        .ecg-line {
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            position: relative;
+        }
+
+        .about-copy p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 1.2rem;
+            line-height: 1.85;
+        }
+
+        .about-copy p:first-of-type {
+            font-size: 1.1rem;
+            color: var(--white);
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .feature-list li::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* ─── CONTACT ─── */
+        .contact-section {
+            background: var(--navy-2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 2rem;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid var(--faint);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            color: var(--gold);
+        }
+
+        .info-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .info-value {
+            font-size: 0.92rem;
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        .map-card {
+            border: 1px solid var(--border);
+            background: var(--navy-3);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-card::before {
+            content: '◈';
+            position: absolute;
+            top: -1.5rem;
+            right: -1rem;
+            font-size: 8rem;
+            color: var(--gold-dim);
+            pointer-events: none;
+        }
+
+        .map-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 1.8rem;
+            line-height: 1.7;
+        }
+
+        .map-embed {
+            width: 100%;
+            height: 220px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            filter: saturate(0) contrast(1.1);
+            opacity: 0.8;
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gold-dim);
+            padding-bottom: 0.2rem;
+            transition: border-color 0.2s;
+        }
+
+        .map-link:hover {
+            border-color: var(--gold);
+        }
+
+        /* ─── HOURS TABLE ─── */
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid var(--faint);
+        }
+
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .hours-table td {
+            padding: 0.6rem 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+            color: var(--white);
+        }
+
+        .open-badge {
+            display: inline-block;
+            padding: 0.15rem 0.7rem;
+            background: rgba(40, 180, 100, 0.15);
+            color: #5de298;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid rgba(40, 180, 100, 0.3);
+            vertical-align: middle;
+            margin-left: 0.5rem;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            padding: 2.5rem 5vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer .logo {
+            font-size: 1.1rem;
+        }
+
+        footer p {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        /* ─── ANIMATIONS ─── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── ECG PULSE LINE ─── */
+        .pulse-container {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            overflow: hidden;
+            height: 60px;
+            margin: 3rem 0;
+            opacity: 0.35;
+        }
+
+        .pulse-svg {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .about-visual {
+                height: 260px;
+            }
+
+            .stats-bar {
+                flex-wrap: wrap;
+            }
+
+            .stat-item {
+                min-width: 50%;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .hero-badge {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">Infinity <span>Diagnostics</span></div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="nav-cta" href="tel:+919600000000">Call Us</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <p class="hero-eyebrow fade-up">Puducherry's Trusted Diagnostics Centre</p>
+        <h1 class="fade-up">Precision <em>Diagnostics</em><br>for Better Health</h1>
+        <p class="hero-sub fade-up">State-of-the-art laboratory services and ECG diagnostics — delivering accurate
+            results with care and compassion since day one.</p>
+        <div class="hero-actions fade-up">
+            <a class="btn-primary" href="#services">Explore Services</a>
+            <a class="btn-outline" href="#contact">Find Us</a>
+        </div>
+
+        <!-- Pulse line decoration -->
+        <div class="pulse-container">
+            <svg class="pulse-svg" viewBox="0 0 1200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polyline
+                    points="0,30 100,30 130,30 145,5 160,55 175,10 190,50 205,30 250,30 350,30 380,30 395,8 410,52 425,12 440,48 455,30 500,30 600,30 630,30 645,8 660,52 675,12 690,48 705,30 750,30 850,30 880,30 895,8 910,52 925,12 940,48 955,30 1000,30 1200,30"
+                    stroke="#c9a84c" stroke-width="1.5" fill="none" />
+            </svg>
+        </div>
+
+        <!-- Floating badge -->
+        <div class="hero-badge">
+            <span class="hero-badge-inner">∞</span>
+            <span class="hero-badge-label">Open Daily</span>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stat-item fade-up">
+            <span class="stat-num">20+</span>
+            <span class="stat-label">Diagnostic Tests</span>
+        </div>
+        <div class="stat-item fade-up">
+            <span class="stat-num">9 PM</span>
+            <span class="stat-label">Closes Tonight</span>
+        </div>
+        <div class="stat-item fade-up">
+            <span class="stat-num">ECG</span>
+            <span class="stat-label">On-site Testing</span>
+        </div>
+        <div class="stat-item fade-up">
+            <span class="stat-num">Fast</span>
+            <span class="stat-label">Result Turnaround</span>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <p class="section-eyebrow fade-up">What We Offer</p>
+        <h2 class="fade-up">Comprehensive <em>Lab Services</em></h2>
+        <p class="fade-up" style="color:var(--muted);max-width:540px;font-size:0.95rem;">Every test is handled with
+            precision equipment and analysed by qualified professionals — because your health deserves nothing less.</p>
+
+        <div class="services-grid">
+            <div class="service-card fade-up">
+                <span class="service-icon">🫀</span>
+                <h3>ECG Testing</h3>
+                <p>Electrocardiogram diagnostics performed on-site with immediate readouts. Ideal for cardiac screening
+                    and monitoring.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-icon">🩸</span>
+                <h3>Blood Tests</h3>
+                <p>Complete blood count, lipid panels, blood sugar, thyroid profiling, and more — precise results you
+                    can trust.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-icon">🧪</span>
+                <h3>Urine Analysis</h3>
+                <p>Comprehensive urinalysis for kidney function, infection detection, and metabolic disorder assessment.
+                </p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-icon">🔬</span>
+                <h3>Pathology Tests</h3>
+                <p>Histopathology, culture tests, and microbiological analysis carried out with laboratory-grade
+                    accuracy.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-icon">🩺</span>
+                <h3>Diabetes Panel</h3>
+                <p>HbA1c, fasting glucose, post-prandial tests — complete diabetes profiling under one roof.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-icon">💉</span>
+                <h3>Hormone Profiling</h3>
+                <p>Thyroid function (T3, T4, TSH), vitamin deficiencies, and endocrine health assessments.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about"
+        style="background:var(--navy-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+        <p class="section-eyebrow fade-up">About the Clinic</p>
+        <div class="about-grid">
+            <div class="about-visual fade-up">
+                <div class="about-frame"></div>
+                <div class="about-frame-inner">
+                    <div style="text-align:center;padding:2rem;">
+                        <div
+                            style="font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--gold);line-height:1;">
+                            ∞</div>
+                        <div
+                            style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:0.5rem;">
+                            Infinity Diagnostics</div>
+                        <div class="ecg-line" style="margin:2rem auto;"></div>
+                        <svg viewBox="0 0 300 80" width="260" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            style="opacity:0.6;">
+                            <polyline
+                                points="0,40 30,40 50,40 62,8 74,72 86,15 98,65 110,40 140,40 170,40 182,8 194,72 206,15 218,65 230,40 260,40 300,40"
+                                stroke="#c9a84c" stroke-width="2" fill="none" />
+                        </svg>
+                        <div class="ecg-line" style="margin:2rem auto;"></div>
+                        <div
+                            style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);">
+                            Labs & ECG · Puducherry</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-copy fade-up">
+                <h2>Where <em>Accuracy</em> Meets Compassion</h2>
+                <p>Infinity Diagnostics Labs and ECG is a trusted medical diagnostic centre located in Kurumbapet,
+                    Puducherry — serving patients across the region with fast, reliable, and affordable diagnostic
+                    services.</p>
+                <p>Our facility is equipped with modern diagnostic equipment and staffed by trained professionals
+                    committed to accurate results and patient comfort. Whether it's a routine blood panel or a
+                    specialised cardiac ECG, we treat every test with the same level of care.</p>
+                <ul class="feature-list">
+                    <li>Modern, calibrated diagnostic equipment</li>
+                    <li>Qualified lab technicians and professionals</li>
+                    <li>Fast result turnaround for urgent cases</li>
+                    <li>Open daily — convenient evening hours</li>
+                    <li>Affordable pricing, no hidden charges</li>
+                    <li>Comfortable, clean, and welcoming facility</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <p class="section-eyebrow fade-up">Visit Us</p>
+                <h2 class="fade-up">Find <em>Our Clinic</em></h2>
+
+                <div class="info-row fade-up">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <div class="info-label">Address</div>
+                        <div class="info-value">No. 604, Vazhudavur Rd, Kurumbapet<br>Marie Oulgaret, Puducherry —
+                            605009</div>
+                    </div>
+                </div>
+
+                <div class="info-row fade-up">
+                    <div class="info-icon">🕐</div>
+                    <div>
+                        <div class="info-label">Hours <span class="open-badge">Open Now</span></div>
+                        <table class="hours-table">
+                            <tr>
+                                <td>Monday – Saturday</td>
+                                <td>9:00 AM – 9:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Sunday</td>
+                                <td>9:00 AM – 9:00 PM</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="info-row fade-up">
+                    <div class="info-icon">🏥</div>
+                    <div>
+                        <div class="info-label">Specialisation</div>
+                        <div class="info-value">Diagnostics Laboratory · ECG Testing<br>Medical Clinic Services</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-card fade-up">
+                <h3>Location Map</h3>
+                <p>Vazhudavur Road, Kurumbapet, Puducherry</p>
+                <iframe class="map-embed"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.9!2d79.83!3d11.96!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5361001fba9cc7%3A0xed40a13b3a49e2d0!2sInfinity%20diagnostics%20Labs%20and%20Ecg!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    title="Infinity Diagnostics Labs location map"></iframe>
+                <a class="map-link" href="https://www.google.com/maps?ftid=0x3a5361001fba9cc7:0xed40a13b3a49e2d0"
+                    target="_blank" rel="noopener noreferrer">
+                    Open in Google Maps →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo">Infinity <span>Diagnostics</span> Labs & ECG</div>
+        <p>© 2025 Infinity Diagnostics Labs and ECG · Puducherry</p>
+        <p style="font-size:0.72rem;color:var(--muted);">No. 604, Vazhudavur Rd, Kurumbapet</p>
+    </footer>
+
+    <script>
+        const faders = document.querySelectorAll('.fade-up');
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        faders.forEach((el, i) => {
+            el.style.transitionDelay = (i % 4) * 0.1 + 's';
+            io.observe(el);
+        });
+    </script>
+
+</body>
+
+</html>
